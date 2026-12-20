@@ -59,6 +59,20 @@ function htmlToMarkdown(html) {
   return s.replace(/\n{3,}/g, "\n\n").trim();
 }
 
+// Same "Coffee Details" callout the hand-written reviews use (styled blockquote).
+const DETAILS = [
+  ["🌍", "Origin", "origin"], ["🗺️", "Region", "region"], ["🌾", "Farm", "farm"],
+  ["👨‍🌾", "Producer", "producer"], ["🫘", "Variety", "variety"],
+  ["🏔️", "Elevation", "elevation"], ["🧫", "Process", "process"],
+  ["🗓️", "Harvest", "harvest"], ["💰", "Price", "price"],
+];
+function detailsBlock(a, order) {
+  const lines = DETAILS.filter(([, , k]) => a[`field_coffee_${k}`])
+    .map(([e, label, k]) => `> ${e} **${label}**: ${noEmDash(a[`field_coffee_${k}`])}  `);
+  if (order) lines.push(`> 🛒 **Where to Buy**: [${a.field_coffee_roaster || "Roaster"}](${order})`);
+  return lines.length ? ["## Coffee Details", "", ...lines, ""] : [];
+}
+
 function svgCover(title, roaster) {
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const words = cleanTitle(title).split(" ");
@@ -179,6 +193,7 @@ async function main() {
       `# ${noEmDash(title)}`,
       ``,
       ...(artUrl && imagePath.endsWith(".svg") ? [`![${alt.replace(/[\[\]]/g, "")}](${artUrl})`, ``] : []),
+      ...detailsBlock(a, order),
       htmlToMarkdown(a.field_content?.value || ""),
       ``,
       ...(order ? [`[Order this coffee](${order})`, ``] : []),
