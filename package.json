@@ -11,7 +11,8 @@
     "blog:new": "node scripts/coffee-post.js new",
     "blog:prompt": "node scripts/coffee-post.js prompt",
     "blog:draft": "node scripts/coffee-post.js draft",
-    "blog:images": "node scripts/coffee-post.js images"
+    "blog:images": "node scripts/coffee-post.js images",
+    "sync:coffee": "node scripts/sync-coffee-reviews.mjs"
   },
   "dependencies": {
     "@dotlottie/react-player": "^1.2.1",
