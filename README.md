@@ -167,3 +167,21 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+
+## Coffee review sync from austincodez.dev
+
+Published `coffee_review` nodes on austincodez.dev sync into `content/` here:
+
+```bash
+npm run sync:coffee -- --dry-run          # preview, writes nothing
+npm run sync:coffee                       # add missing reviews (idempotent)
+npm run sync:coffee -- --download-images  # also download art as local WebP
+```
+
+The script reads the public JSON:API (set `AUSTINCODEZ_API_KEY` if the
+endpoint ever requires Key Auth; in CI use a repository secret). Existing
+posts are skipped by slug or matching description. New posts get a
+generated SVG cover and hot-link the original art from austincodez.dev in
+the body, with a footer link to the original review. Local WebP art
+increases Vercel Image Optimization usage, so download images only if
+that tradeoff is wanted.
